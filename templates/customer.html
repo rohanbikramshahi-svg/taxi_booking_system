@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customer Dashboard - RideGo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Ride<span>Go</span></div>
+    <a href="/logout" class="register-btn">Logout</a>
+</nav>
+
+<main class="dashboard">
+    <h1>Welcome, {{ session["user_name"] }}</h1>
+    <p>Manage your taxi journeys here.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <a href="/book" class="book-btn">+ Book a Taxi</a>
+
+    <h2 class="section-heading">My Bookings</h2>
+
+    {% if bookings %}
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Pickup</th>
+                <th>Destination</th>
+                <th>Date and Time</th>
+                <th>Driver</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.pickup }}</td>
+                <td>{{ booking.destination }}</td>
+                <td>{{ booking.start_at }}</td>
+                <td>{{ booking.driver_name or "Not assigned" }}</td>
+                <td>{{ booking.status }}</td>
+                <td>
+                    {% if booking.status == "Pending" %}
+                        <a href="/booking/{{ booking.id }}/edit">Edit</a>
+                        <form method="POST"
+                              action="/booking/{{ booking.id }}/cancel"
+                              class="inline-form">
+                            <button type="submit"
+                                    onclick="return confirm('Cancel this booking?')">
+                                Cancel
+                            </button>
+                        </form>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+    {% else %}
+        <div class="dashboard-card">
+            <p>You have no bookings yet. Click Book a Taxi to get started.</p>
+        </div>
+    {% endif %}
+</main>
+
+</body>
+</html>

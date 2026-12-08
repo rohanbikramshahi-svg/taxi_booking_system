@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard - RideGo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Ride<span>Go</span></div>
+    <a href="/logout" class="register-btn">Logout</a>
+</nav>
+
+<main class="dashboard">
+    <h1>Administrator Dashboard</h1>
+    <p>Welcome, {{ session["user_name"] }}.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <h2 class="section-heading">Add a Driver</h2>
+
+    <div class="dashboard-card">
+        <form method="POST" action="/admin/add-driver">
+            <label>Driver Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Phone</label>
+            <input type="text" name="phone" required>
+
+            <label>Temporary Password</label>
+            <input type="password" name="password" minlength="6" required>
+
+            <button class="submit-btn" type="submit">Create Driver Account</button>
+        </form>
+    </div>
+
+    <h2 class="section-heading">All Taxi Bookings</h2>
+
+    {% if bookings %}
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Customer</th>
+                <th>Pickup</th>
+                <th>Destination</th>
+                <th>Date and Time</th>
+                <th>Driver</th>
+                <th>Status</th>
+                <th>Assign Driver</th>
+            </tr>
+
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.customer_name }}</td>
+                <td>{{ booking.pickup }}</td>
+                <td>{{ booking.destination }}</td>
+                <td>{{ booking.start_at }}</td>
+                <td>{{ booking.driver_name or "Not assigned" }}</td>
+                <td>{{ booking.status }}</td>
+                <td>
+                    {% if booking.status != "Cancelled" %}
+                    <form method="POST"
+                          action="/admin/assign/{{ booking.id }}">
+                        <select name="driver_id" required>
+                            <option value="">Choose driver</option>
+                            {% for driver in drivers %}
+                            <option value="{{ driver.id }}">
+                                {{ driver.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit">Assign</button>
+                    </form>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+    {% else %}
+        <div class="dashboard-card">
+            <p>No taxi bookings have been made yet.</p>
+        </div>
+    {% endif %}
+</main>
+
+</body>
+</html>

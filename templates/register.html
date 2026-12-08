@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - RideGo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Ride<span>Go</span></div>
+    <a href="/">Home</a>
+</nav>
+
+<section class="form-section">
+    <div class="form-card">
+        <h1>Create Account</h1>
+        <p>Register as a RideGo customer.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Full Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone" required>
+
+            <label>Address</label>
+            <input type="text" name="address" required>
+
+            <label>Password</label>
+            <input type="password" name="password" minlength="6" required>
+
+            <button type="submit" class="submit-btn">Create Account</button>
+        </form>
+
+        <p class="form-link">
+            Already registered?
+            <a href="/login">Login here</a>
+        </p>
+    </div>
+</section>
+
+</body>
+</html>

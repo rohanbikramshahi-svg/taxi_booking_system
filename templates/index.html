@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideGo - Taxi Booking System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Ride<span>Go</span></div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+        </ul>
+
+       <a href="/login" class="login-btn">Login</a>
+<a href="/register" class="register-btn">Register</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+            <p class="tagline">YOUR JOURNEY, OUR PRIORITY</p>
+
+            <h1>Book Your Ride.<br>
+                Reach Your <span>Destination.</span>
+            </h1>
+
+            <p class="description">
+                Book your taxi easily, travel comfortably
+                and reach your destination safely.
+            </p>
+
+            <a href="/login" class="book-btn">Book a Taxi</a>
+        </div>
+
+        <div class="hero-image">
+            <div class="car-icon">🚕</div>
+        </div>
+
+    </section>
+
+    <section class="services" id="services">
+        <h2>Why Choose RideGo?</h2>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <h3>Easy Booking</h3>
+                <p>Book your taxi in just a few simple steps.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Reliable Drivers</h3>
+                <p>View your assigned driver and trip details.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Safe Journey</h3>
+                <p>Enjoy a comfortable and convenient journey.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 RideGo Taxi Booking System. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

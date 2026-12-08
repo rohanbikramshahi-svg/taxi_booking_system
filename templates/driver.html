@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Driver Dashboard - RideGo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Ride<span>Go</span></div>
+    <a href="/logout" class="register-btn">Logout</a>
+</nav>
+
+<main class="dashboard">
+    <h1>Driver Dashboard</h1>
+    <p>Welcome, {{ session["user_name"] }}.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <h2 class="section-heading">My Assigned Trips</h2>
+
+    {% if trips %}
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Pickup</th>
+                <th>Destination</th>
+                <th>Date and Time</th>
+                <th>Status</th>
+            </tr>
+
+            {% for trip in trips %}
+            <tr>
+                <td>{{ trip.customer_name }}</td>
+                <td>{{ trip.customer_phone }}</td>
+                <td>{{ trip.pickup }}</td>
+                <td>{{ trip.destination }}</td>
+                <td>{{ trip.start_at }}</td>
+                <td>{{ trip.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+    {% else %}
+        <div class="dashboard-card">
+            <h3>No trips assigned yet</h3>
+            <p>Your assigned customer journeys will appear here.</p>
+        </div>
+    {% endif %}
+</main>
+
+</body>
+</html>

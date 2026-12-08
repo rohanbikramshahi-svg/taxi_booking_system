@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book a Taxi - RideGo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Ride<span>Go</span></div>
+    <a href="/customer">My Dashboard</a>
+</nav>
+
+<section class="form-section">
+    <div class="form-card">
+        <h1>{{ "Update Booking" if booking else "Book Your Taxi" }}</h1>
+        <p>Enter your journey information below.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Pickup Location</label>
+            <input type="text" name="pickup"
+                   value="{{ booking.pickup if booking else '' }}" required>
+
+            <label>Destination</label>
+            <input type="text" name="destination"
+                   value="{{ booking.destination if booking else '' }}" required>
+
+            <label>Journey Date</label>
+            <input type="date" name="date"
+                   value="{{ booking.start_at[:10] if booking else '' }}" required>
+
+            <label>Pickup Time</label>
+            <input type="time" name="time"
+                   value="{{ booking.start_at[11:16] if booking else '' }}" required>
+
+            <button type="submit" class="submit-btn">
+                {{ "Save Changes" if booking else "Confirm Booking" }}
+            </button>
+        </form>
+
+    </div>
+</section>
+
+</body>
+</html>

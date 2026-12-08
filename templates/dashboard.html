@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RideGo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Ride<span>Go</span></div>
+    <a href="/logout" class="register-btn">Logout</a>
+</nav>
+
+<section class="dashboard">
+    <h1>Hello, {{ session["user_name"] }}!</h1>
+    <p>Welcome to your RideGo dashboard.</p>
+
+    {% if session["role"] == "customer" %}
+        <div class="dashboard-card">
+            <h2>Customer Dashboard</h2>
+            <p>You are logged in as a customer.</p>
+            <p>Next, we will add taxi booking and booking history here.</p>
+        </div>
+
+    {% elif session["role"] == "driver" %}
+        <div class="dashboard-card">
+            <h2>Driver Dashboard</h2>
+            <p>You are logged in as a driver.</p>
+            <p>Next, we will add your assigned trips here.</p>
+        </div>
+
+    {% elif session["role"] == "admin" %}
+        <div class="dashboard-card">
+            <h2>Administrator Dashboard</h2>
+            <p>You are logged in as an administrator.</p>
+            <p>Next, we will add booking management and driver assignment here.</p>
+        </div>
+    {% endif %}
+</section>
+
+</body>
+</html>
